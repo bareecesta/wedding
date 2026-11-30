@@ -29,7 +29,7 @@ body {
 .hero {
     min-height: 100vh;
     background-color: var(--sage);
-    background-image: url("./photo.jpg");
+    background-image: url("./photo");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
