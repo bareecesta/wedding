@@ -24,22 +24,30 @@ body {
     line-height: 1.7;
 }
 
-/* Homepage */
+/* Homepage photograph */
 
 .hero {
     min-height: 100vh;
-    background: var(--green);
+    background-color: var(--sage);
+    background-image: url("./photo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     position: relative;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 130px 24px 60px;
+    padding: 100px 24px;
 }
 
+/* Photograph overlay */
+
 .overlay {
-    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(25, 35, 28, 0.30);
+    z-index: 1;
 }
 
 /* Navigation */
@@ -47,6 +55,8 @@ body {
 .nav {
     position: absolute;
     top: 32px;
+    left: 0;
+    right: 0;
     z-index: 3;
     display: flex;
     gap: 24px;
@@ -56,7 +66,8 @@ body {
 }
 
 .nav a {
-    color: var(--sage);
+    color: var(--white);
+    font-family: 'Courier Prime', monospace;
     text-decoration: none;
     font-size: 0.72rem;
     letter-spacing: 0.18em;
@@ -65,7 +76,7 @@ body {
 }
 
 .nav a:hover {
-    color: var(--magenta);
+    color: #DCE4D8;
 }
 
 /* Homepage typography */
@@ -74,20 +85,22 @@ body {
     position: relative;
     z-index: 2;
     padding: 2rem;
-    color: var(--sage);
+    color: var(--white);
 }
 
 .script-title,
 .script-heading {
     font-family: 'Alex Brush', cursive;
     font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 400;
     color: var(--magenta);
     line-height: 1;
     margin-bottom: 1rem;
 }
 
 .hero .script-title {
-    color: var(--magenta);
+    color: var(--white);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
 h1 {
@@ -95,39 +108,24 @@ h1 {
     font-size: clamp(3.5rem, 10vw, 8rem);
     font-weight: 400;
     letter-spacing: 0.04em;
-    color: var(--sage);
+    color: var(--white);
     text-transform: uppercase;
+    line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
 .hero-date,
 .countdown-small {
     margin-top: 1rem;
-    color: var(--sage);
+    color: var(--white);
+    font-family: 'Courier Prime', monospace;
     letter-spacing: 0.25em;
     text-transform: uppercase;
     font-size: 0.95rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
-.countdown-small {
-    color: var(--magenta);
-}
-
-/* Homepage photograph */
-
-.hero::after {
-    content: "";
-    display: block;
-    width: 100%;
-    max-width: 950px;
-    aspect-ratio: 16 / 10;
-    background-image: url("./photo.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    margin: 20px auto 0;
-}
-
-/* Main sections */
+/* Main website sections */
 
 .section {
     max-width: none;
@@ -152,10 +150,13 @@ h1 {
     display: block;
     margin-bottom: 1rem;
     color: var(--magenta);
+    font-family: 'Courier Prime', monospace;
     text-transform: uppercase;
     letter-spacing: 0.28em;
     font-size: 0.75rem;
 }
+
+/* Main headings */
 
 h2 {
     font-family: 'Cormorant Garamond', serif;
@@ -164,11 +165,15 @@ h2 {
     color: var(--sage);
     margin-bottom: 1.5rem;
     letter-spacing: 0.04em;
+    line-height: 1.2;
 }
+
+/* Typewriter body text */
 
 p {
     max-width: 720px;
     margin: 0 auto 1.2rem;
+    font-family: 'Courier Prime', monospace;
     font-size: 1rem;
 }
 
@@ -181,6 +186,7 @@ p {
 .split-list {
     max-width: 650px;
     margin: 3rem auto 0;
+    font-family: 'Courier Prime', monospace;
 }
 
 .split-list div {
@@ -202,12 +208,13 @@ p {
     flex: 1;
 }
 
-/* FAQs */
+/* Frequently asked questions */
 
 .faq-list {
     max-width: 700px;
     margin: 3rem auto 0;
     text-align: left;
+    font-family: 'Courier Prime', monospace;
 }
 
 details {
@@ -218,6 +225,7 @@ details {
 summary {
     cursor: pointer;
     color: var(--sage);
+    font-family: 'Courier Prime', monospace;
     font-weight: 700;
     transition: color 0.2s ease;
 }
@@ -275,6 +283,7 @@ details p {
     background: var(--magenta);
     color: var(--white);
     font-family: 'Courier Prime', monospace;
+    font-size: 0.9rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     cursor: pointer;
@@ -291,12 +300,18 @@ details p {
     font-weight: 700;
 }
 
-/* Final section */
+/* Closing section */
 
-.final {
+.section.final {
     border-bottom: none;
     background: var(--green);
 }
+
+.final h2 {
+    color: var(--sage);
+}
+
+/* Footer */
 
 footer {
     text-align: center;
@@ -304,14 +319,21 @@ footer {
     background: var(--white);
     color: var(--sage);
     border-top: 1px solid var(--border);
+    font-family: 'Courier Prime', monospace;
+}
+
+footer p {
+    margin-bottom: 0;
 }
 
 /* Mobile layout */
 
 @media (max-width: 700px) {
+
     .nav {
         gap: 14px;
         top: 20px;
+        padding: 0 15px;
     }
 
     .nav a {
@@ -319,7 +341,10 @@ footer {
     }
 
     .hero {
-        min-height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        background-position: center;
+        background-size: cover;
         padding: 100px 20px 40px;
     }
 
@@ -327,10 +352,12 @@ footer {
         padding: 1rem 0;
     }
 
-    .hero::after {
-        width: 100%;
-        aspect-ratio: 4 / 5;
-        margin-top: 15px;
+    .hero h1 {
+        font-size: clamp(3rem, 11vw, 5rem);
+    }
+
+    .hero .script-title {
+        font-size: clamp(2.8rem, 10vw, 4rem);
     }
 
     .hero-date,
@@ -351,5 +378,9 @@ footer {
     .split-list span {
         display: block;
         margin-top: 8px;
+    }
+
+    .rsvp-form {
+        width: 100%;
     }
 }
