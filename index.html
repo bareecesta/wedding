@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Courier+Prime:wght@400;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="./style.css?v=13">
+<link rel="stylesheet" href="./style.css?v=14">
 </head>
 
 <body>
@@ -29,7 +29,7 @@
     </nav>
 
     <div class="hero-content">
-        <p class="script-title">The Wedding of</p>
+        <p class="script-title">Our wedding stay</p>
         <h1>Reece &amp; Jill</h1>
         <p class="hero-date">27–31 May 2027</p>
         <p class="countdown-small" id="countdown-text"></p>
@@ -68,6 +68,44 @@
         Full address, room allocations and arrival information will be shared soon.
     </p>
 </section>
+
+<!-- Venue photograph slideshow -->
+
+<div class="venue-slideshow" aria-label="Venue photographs">
+
+    <img class="venue-slide active"
+         src="./house1.webp"
+         alt="Les Maisons Monplaisir photograph 1">
+
+    <img class="venue-slide"
+         src="./house2.webp"
+         alt="Les Maisons Monplaisir photograph 2">
+
+    <img class="venue-slide"
+         src="./house3.webp"
+         alt="Les Maisons Monplaisir photograph 3">
+
+    <button class="slide-prev"
+            type="button"
+            onclick="changeSlide(-1)"
+            aria-label="Previous photograph">
+        &#10094;
+    </button>
+
+    <button class="slide-next"
+            type="button"
+            onclick="changeSlide(1)"
+            aria-label="Next photograph">
+        &#10095;
+    </button>
+
+    <div class="slide-dots">
+        <button type="button" class="dot active" onclick="selectSlide(0)" aria-label="Photograph 1"></button>
+        <button type="button" class="dot" onclick="selectSlide(1)" aria-label="Photograph 2"></button>
+        <button type="button" class="dot" onclick="selectSlide(2)" aria-label="Photograph 3"></button>
+    </div>
+
+</div>
 
 <section id="travel" class="section">
     <p class="section-label">Getting There</p>
@@ -278,14 +316,12 @@
         <textarea
             name="dietary"
             rows="3"
-            placeholder="Dietary requirements">
-        </textarea>
+            placeholder="Dietary requirements"></textarea>
 
         <textarea
             name="comments"
             rows="4"
-            placeholder="Comments">
-        </textarea>
+            placeholder="Comments"></textarea>
 
         <button type="submit">Send RSVP</button>
 
@@ -336,16 +372,77 @@ updateCountdownText();
 
 setInterval(updateCountdownText, 60000);
 
+
+/* Venue slideshow */
+
+let currentSlide = 0;
+
+const venueSlides = document.querySelectorAll(".venue-slide");
+const venueDots = document.querySelectorAll(".slide-dots .dot");
+
+let slideTimer;
+
+function showSlide(index) {
+
+    currentSlide = (index + venueSlides.length) % venueSlides.length;
+
+    venueSlides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === currentSlide);
+        slide.setAttribute("aria-hidden", i !== currentSlide);
+    });
+
+    venueDots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentSlide);
+        dot.setAttribute("aria-current", i === currentSlide);
+    });
+
+}
+
+function startSlideshow() {
+
+    clearInterval(slideTimer);
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        slideTimer = setInterval(function () {
+            showSlide(currentSlide + 1);
+        }, 5000);
+    }
+
+}
+
+function changeSlide(direction) {
+
+    showSlide(currentSlide + direction);
+    startSlideshow();
+
+}
+
+function selectSlide(index) {
+
+    showSlide(index);
+    startSlideshow();
+
+}
+
+showSlide(0);
+startSlideshow();
+
+
 /* RSVP submission */
 
 document.getElementById("rsvp-form").addEventListener("submit", function () {
+
     setTimeout(function () {
+
         document.getElementById("success-message").style.display = "block";
         document.getElementById("rsvp-form").reset();
+
     }, 800);
+
 });
 
 </script>
 
 </body>
 </html>
+
