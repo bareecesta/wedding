@@ -1,10 +1,10 @@
 :root {
-    --burgundy: #6d3748;
-    --mauve: #b08aa4;
-    --green: #dce5d8;
-    --thistle: #d8bfd8;
-    --cream: #fbf7f1;
-    --text: #2a2526;
+    --magenta: #902653;
+    --sage: #354D3B;
+    --green: #F8FAF5;
+    --white: #FFFFFF;
+    --text: #354D3B;
+    --border: #DCE4D8;
 }
 
 * {
@@ -18,29 +18,31 @@ html {
 }
 
 body {
-    background: var(--cream);
+    background: var(--white);
     color: var(--text);
     font-family: 'Courier Prime', monospace;
     line-height: 1.7;
 }
 
+/* Homepage */
+
 .hero {
     min-height: 100vh;
-    background-image: url("images/cover.jpg");
-    background-size: cover;
-    background-position: center;
+    background: var(--green);
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
+    padding: 130px 24px 60px;
 }
 
 .overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(35, 28, 30, 0.42);
+    display: none;
 }
+
+/* Navigation */
 
 .nav {
     position: absolute;
@@ -54,31 +56,38 @@ body {
 }
 
 .nav a {
-    color: white;
+    color: var(--sage);
     text-decoration: none;
     font-size: 0.72rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
+    transition: color 0.2s ease;
 }
+
+.nav a:hover {
+    color: var(--magenta);
+}
+
+/* Homepage typography */
 
 .hero-content {
     position: relative;
     z-index: 2;
     padding: 2rem;
-    color: white;
+    color: var(--sage);
 }
 
 .script-title,
 .script-heading {
     font-family: 'Alex Brush', cursive;
     font-size: clamp(3rem, 8vw, 6rem);
-    color: var(--burgundy);
+    color: var(--magenta);
     line-height: 1;
     margin-bottom: 1rem;
 }
 
 .hero .script-title {
-    color: white;
+    color: var(--magenta);
 }
 
 h1 {
@@ -86,33 +95,54 @@ h1 {
     font-size: clamp(3.5rem, 10vw, 8rem);
     font-weight: 400;
     letter-spacing: 0.04em;
-    color: white;
+    color: var(--sage);
     text-transform: uppercase;
 }
 
 .hero-date,
 .countdown-small {
     margin-top: 1rem;
-    color: white;
+    color: var(--sage);
     letter-spacing: 0.25em;
     text-transform: uppercase;
     font-size: 0.95rem;
 }
 
+.countdown-small {
+    color: var(--magenta);
+}
+
+/* Homepage photograph */
+
+.hero::after {
+    content: "";
+    display: block;
+    width: 100%;
+    max-width: 950px;
+    aspect-ratio: 16 / 10;
+    background-image: url("./photo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 20px auto 0;
+}
+
+/* Main sections */
+
 .section {
-    max-width: 850px;
+    max-width: none;
     margin: 0 auto;
     padding: 110px 24px;
     text-align: center;
-    border-bottom: 1px solid rgba(109, 55, 72, 0.18);
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
 }
 
 .section:nth-of-type(even) {
-    background: linear-gradient(180deg, var(--cream), #f7f1f4);
-    max-width: none;
+    background: var(--green);
 }
 
-.section:nth-of-type(even) > * {
+.section > * {
     max-width: 850px;
     margin-left: auto;
     margin-right: auto;
@@ -121,7 +151,7 @@ h1 {
 .section-label {
     display: block;
     margin-bottom: 1rem;
-    color: var(--mauve);
+    color: var(--magenta);
     text-transform: uppercase;
     letter-spacing: 0.28em;
     font-size: 0.75rem;
@@ -131,7 +161,7 @@ h2 {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(2.4rem, 6vw, 4.5rem);
     font-weight: 400;
-    color: var(--burgundy);
+    color: var(--sage);
     margin-bottom: 1.5rem;
     letter-spacing: 0.04em;
 }
@@ -141,6 +171,12 @@ p {
     margin: 0 auto 1.2rem;
     font-size: 1rem;
 }
+
+.section > p {
+    max-width: 720px;
+}
+
+/* Weekend plan */
 
 .split-list {
     max-width: 650px;
@@ -152,13 +188,21 @@ p {
     justify-content: space-between;
     gap: 30px;
     padding: 22px 0;
-    border-bottom: 1px solid rgba(109, 55, 72, 0.18);
+    border-bottom: 1px solid var(--border);
     text-align: left;
 }
 
-.split-list span {
-    color: #6f6668;
+.split-list strong {
+    color: var(--magenta);
+    flex: 0 0 200px;
 }
+
+.split-list span {
+    color: var(--sage);
+    flex: 1;
+}
+
+/* FAQs */
 
 .faq-list {
     max-width: 700px;
@@ -167,19 +211,27 @@ p {
 }
 
 details {
-    border-bottom: 1px solid rgba(109, 55, 72, 0.18);
+    border-bottom: 1px solid var(--border);
     padding: 22px 0;
 }
 
 summary {
     cursor: pointer;
-    color: var(--burgundy);
+    color: var(--sage);
     font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+summary:hover,
+details[open] summary {
+    color: var(--magenta);
 }
 
 details p {
     margin-top: 1rem;
 }
+
+/* RSVP form */
 
 .rsvp-form {
     max-width: 620px;
@@ -193,39 +245,68 @@ details p {
 .rsvp-form textarea {
     width: 100%;
     padding: 16px;
-    border: 1px solid rgba(109, 55, 72, 0.25);
-    background: rgba(255,255,255,0.75);
-    color: var(--text);
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--sage);
     font-family: 'Courier Prime', monospace;
     font-size: 1rem;
+    border-radius: 0;
+}
+
+.rsvp-form input::placeholder,
+.rsvp-form textarea::placeholder {
+    color: #68796C;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+    outline: 1px solid var(--magenta);
+    border-color: var(--magenta);
+}
+
+.rsvp-form textarea {
+    resize: vertical;
 }
 
 .rsvp-form button {
     padding: 16px;
     border: none;
-    background: var(--burgundy);
-    color: white;
+    background: var(--magenta);
+    color: var(--white);
     font-family: 'Courier Prime', monospace;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.rsvp-form button:hover {
+    background: var(--sage);
 }
 
 #success-message {
     display: none;
-    color: var(--burgundy);
+    color: var(--sage);
     font-weight: 700;
 }
 
+/* Final section */
+
 .final {
     border-bottom: none;
+    background: var(--green);
 }
 
 footer {
     text-align: center;
     padding: 40px 20px;
-    color: #7d7070;
+    background: var(--white);
+    color: var(--sage);
+    border-top: 1px solid var(--border);
 }
+
+/* Mobile layout */
 
 @media (max-width: 700px) {
     .nav {
@@ -235,6 +316,27 @@ footer {
 
     .nav a {
         font-size: 0.65rem;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 100px 20px 40px;
+    }
+
+    .hero-content {
+        padding: 1rem 0;
+    }
+
+    .hero::after {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        margin-top: 15px;
+    }
+
+    .hero-date,
+    .countdown-small {
+        font-size: 0.8rem;
+        letter-spacing: 0.15em;
     }
 
     .section {
